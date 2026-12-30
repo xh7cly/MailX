@@ -1,3 +1,11 @@
+# MailV
+
+MailV is an independent macOS preview based on [MailX](https://github.com/GuqierMcl/MailX). Search local attachments across accounts, switch to a focused inbox and check sync status. [Apple Silicon preview](https://github.com/xh7cly/MailX/releases/tag/mailv-preview-1) · [简体中文](README.zh-CN.md)
+
+The original upstream documentation follows. Its installers and update links are for MailX.
+
+---
+
 <div align="center">
 
 <img src="branding/logo.svg" alt="MailX logo" width="112" />

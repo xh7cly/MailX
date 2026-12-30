@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MailX Preview",
-  "identifier": "io.github.xh7cly.mailx.preview",
+  "productName": "MailV",
+  "identifier": "io.github.xh7cly.mailv",
   "build": {
     "beforeDevCommand": "bun scripts/mcp-sidecar.mjs --debug && bun run --cwd frontend dev",
     "devUrl": "http://localhost:5173",
@@ -16,7 +16,7 @@
         "label": "main",
         "create": false,
         "backgroundThrottling": "throttle",
-        "title": "MailX",
+        "title": "MailV",
         "width": 1180,
         "height": 800,
         "minWidth": 900,
@@ -65,8 +65,8 @@
     "externalBin": [
       "binaries/mailx-mcp"
     ],
-    "publisher": "MailX",
-    "homepage": "https://mailxapp.com",
+    "publisher": "xh7cly",
+    "homepage": "https://github.com/xh7cly/MailX",
     "copyright": "Copyright © MailX Contributors",
     "license": "Apache-2.0",
     "category": "Productivity",

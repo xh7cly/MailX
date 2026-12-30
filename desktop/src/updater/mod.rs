@@ -281,7 +281,7 @@ impl UpdaterState {
 }
 
 fn can_install(app: &AppHandle) -> bool {
-    if app.config().identifier == "io.github.xh7cly.mailx.preview" {
+    if app.config().identifier == "io.github.xh7cly.mailv" {
         return false;
     }
     #[cfg(target_os = "linux")]

@@ -979,7 +979,7 @@ export function createHttpClient(session?: AbortSignal): MailxClient {
           field: null,
         })
       }
-      const notification = new window.Notification('MailX', {
+      const notification = new window.Notification('MailV', {
         body: t('notifications:test'),
         icon: `${import.meta.env.BASE_URL}apple-touch-icon.png`,
         tag: 'mailx-test',

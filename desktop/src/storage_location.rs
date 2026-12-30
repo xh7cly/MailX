@@ -6,8 +6,8 @@
 //! 2. Compile-time portable build (`PORTABLE_BUILD == true`): `<exe_dir>/data`,
 //!    isolated `MailX.portable` secrets, and `<exe_dir>/data/webview`.
 //! 3. Installed custom directory via `<default_dir>/storage-location.json`
-//!    (`secret_service` stays `"MailX"` so existing credentials survive).
-//! 4. Installed default directory (`<app_data_dir.parent()>/MailX`, `"MailX"`).
+//!    (`secret_service` stays `"MailV"` so existing credentials survive).
+//! 4. Installed default directory (`<app_data_dir.parent()>/MailV`, `"MailV"`).
 //!    When `storage-location.json` does not exist, zero extra files are created
 //!    and startup is byte-for-byte identical to the stock default path.
 
@@ -42,7 +42,7 @@ use self::migration::{
 /// Folder under the platform's application data location (the parent of Tauri's
 /// `app_data_dir()`: Application Support on macOS, `%APPDATA%` on Windows,
 /// `~/.local/share` on Linux).
-pub(crate) const DATA_DIR_NAME: &str = "MailX Preview";
+pub(crate) const DATA_DIR_NAME: &str = "MailV";
 
 /// Subdirectory beside the executable used by compile-time portable builds.
 pub(crate) const PORTABLE_DATA_DIR_NAME: &str = "data";
@@ -51,7 +51,7 @@ pub(crate) const PORTABLE_DATA_DIR_NAME: &str = "data";
 pub(crate) const PORTABLE_WEBVIEW_DIR_NAME: &str = "webview";
 
 /// Service name of every credential in the system store for normal installed builds.
-pub(crate) const SECRET_SERVICE: &str = "MailX Preview";
+pub(crate) const SECRET_SERVICE: &str = "MailV";
 
 /// Isolated credential service name for compile-time portable builds so a
 /// portable copy can never touch an installed MailX's passwords on the same PC.
@@ -1672,12 +1672,12 @@ mod tests {
         let old = default_for("/base/dev.mailx.desktop");
         let new = default_for("/base/com.mailxapp.desktop");
         assert_eq!(old.mode, StorageMode::Default);
-        assert_eq!(old.data_dir.as_ref().unwrap(), Path::new("/base/MailX"));
+        assert_eq!(old.data_dir.as_ref().unwrap(), Path::new("/base/MailV"));
         assert_eq!(
             new.data_dir.as_ref().unwrap(),
             old.data_dir.as_ref().unwrap()
         );
-        assert_eq!(new.secret_service, "MailX");
+        assert_eq!(new.secret_service, "MailV");
         assert_eq!(new.webview_data_dir, None);
     }
 
@@ -1712,7 +1712,7 @@ mod tests {
         );
         assert_eq!(chosen.mode, StorageMode::EnvOverride);
         assert_eq!(chosen.data_dir.unwrap(), base);
-        assert_eq!(chosen.secret_service, "MailX.mailx-smoke");
+        assert_eq!(chosen.secret_service, "MailV.mailx-smoke");
         assert_ne!(chosen.secret_service, SECRET_SERVICE);
     }
 
@@ -1760,7 +1760,7 @@ mod tests {
             Path::new("/tmp"),
             Some(OsStr::new("")),
         );
-        assert_eq!(ignored.data_dir.unwrap(), Path::new("/base/MailX"));
+        assert_eq!(ignored.data_dir.unwrap(), Path::new("/base/MailV"));
         for bad in ["relative/dir", "smoke", "/"] {
             let error = resolve_storage(
                 false,
@@ -1781,7 +1781,7 @@ mod tests {
         let tauri_dir = root.path().join("com.mailxapp.desktop");
         let resolved = resolve_storage(false, Ok(&tauri_dir), None, &std::env::temp_dir(), None);
         assert_eq!(resolved.mode, StorageMode::Default);
-        let expected = root.path().join("MailX");
+        let expected = root.path().join("MailV");
         assert_eq!(resolved.data_dir.unwrap(), expected);
         assert!(!expected.exists());
         assert!(!expected.join(BOOTSTRAP_FILE_NAME).exists());
@@ -1791,8 +1791,8 @@ mod tests {
     fn custom_bootstrap_uses_shared_secret_service_and_fails_when_drive_missing() {
         let root = tempfile::tempdir().unwrap();
         let tauri_dir = root.path().join("com.mailxapp.desktop");
-        let default_dir = root.path().join("MailX");
-        let custom_dir = root.path().join("ExternalDrive").join("MailX");
+        let default_dir = root.path().join("MailV");
+        let custom_dir = root.path().join("ExternalDrive").join("MailV");
         fs::create_dir_all(&custom_dir).unwrap();
         write_bootstrap(
             &default_dir.join(BOOTSTRAP_FILE_NAME),
@@ -1859,7 +1859,7 @@ mod tests {
     fn corrupt_or_nested_bootstrap_fails_safely_without_falling_back() {
         let root = tempfile::tempdir().unwrap();
         let tauri_dir = root.path().join("com.mailxapp.desktop");
-        let default_dir = root.path().join("MailX");
+        let default_dir = root.path().join("MailV");
         fs::create_dir_all(&default_dir).unwrap();
         fs::write(default_dir.join(BOOTSTRAP_FILE_NAME), b"{ not json").unwrap();
 
@@ -1894,8 +1894,8 @@ mod tests {
     #[test]
     fn migration_reports_when_its_bootstrap_directory_is_now_bound() {
         let root = tempfile::tempdir().unwrap();
-        let source = root.path().join("other").join("MailX");
-        let target = root.path().join("MailX");
+        let source = root.path().join("other").join("MailV");
+        let target = root.path().join("MailV");
         fs::create_dir_all(&source).unwrap();
         let pointer = target.join(BOOTSTRAP_FILE_NAME);
         write_bootstrap(
@@ -1931,8 +1931,8 @@ mod tests {
     #[test]
     fn migration_rejects_a_replaced_target_and_returns_to_the_source() {
         let root = tempfile::tempdir().unwrap();
-        let source = root.path().join("MailX");
-        let target = root.path().join("other").join("MailX");
+        let source = root.path().join("MailV");
+        let target = root.path().join("other").join("MailV");
         fs::create_dir(&source).unwrap();
         fs::create_dir_all(&target).unwrap();
         create_valid_mailx_db(&source);
@@ -1981,7 +1981,7 @@ mod tests {
     fn bound_directories_are_rejected_before_diagnostics_and_portable_setup() {
         let root = tempfile::tempdir().unwrap();
         let base = root.path();
-        let mail = base.join("MailX");
+        let mail = base.join("MailV");
         fs::create_dir(&mail).unwrap();
         fs::write(mail.join("vault.enc"), b"registered separately").unwrap();
         let app = base.join("com.mailxapp.desktop");
@@ -1999,7 +1999,7 @@ mod tests {
         );
         let portable = base.join(PORTABLE_DATA_DIR_NAME);
         fs::rename(&mail, &portable).unwrap();
-        let exe = base.join("MailX.exe");
+        let exe = base.join("MailV.exe");
         let result = resolve_storage(true, Ok(&app), Some(&exe), &temp, None);
         let error = result.data_dir.unwrap_err();
         assert_eq!(error.code, ErrorCode::StorageIncompatible);
@@ -2011,7 +2011,7 @@ mod tests {
     #[test]
     fn stale_default_files_allow_pointer_updates_and_cleanup_retries() {
         let root = tempfile::tempdir().unwrap();
-        let dir = root.path().join("MailX");
+        let dir = root.path().join("MailV");
         fs::create_dir(&dir).unwrap();
         let pointer = dir.join(BOOTSTRAP_FILE_NAME);
         let file = BootstrapFile {
@@ -2039,7 +2039,7 @@ mod tests {
     fn interrupted_snapshot_allows_retry_only_on_an_ordinary_target() {
         let root = tempfile::tempdir().unwrap();
         let source = root.path().join("source");
-        let target = root.path().join("MailX");
+        let target = root.path().join("MailV");
         fs::create_dir(&source).unwrap();
         fs::create_dir(&target).unwrap();
         create_valid_mailx_db(&source);
@@ -2075,9 +2075,9 @@ mod tests {
     fn portable_mode_isolates_paths_and_blocks_temp_directory_execution() {
         let root = tempfile::tempdir().unwrap();
         let fake_temp = root.path().join("Temp");
-        let archive_preview = fake_temp.join("Temp1_MailX.zip");
+        let archive_preview = fake_temp.join("Temp1_MailV.zip");
         fs::create_dir_all(&archive_preview).unwrap();
-        let temp_exe = archive_preview.join("MailX.exe");
+        let temp_exe = archive_preview.join("MailV.exe");
 
         let blocked = resolve_storage(
             true,
@@ -2099,7 +2099,7 @@ mod tests {
         let ok = resolve_storage(
             true,
             Ok(&root.path().join("com.mailxapp.desktop")),
-            Some(&extracted.join("MailX.exe")),
+            Some(&extracted.join("MailV.exe")),
             &fake_temp,
             None,
         );
@@ -2115,9 +2115,9 @@ mod tests {
     #[test]
     fn target_inspection_normalizes_subfolders_detects_existing_db_and_rejects_hazards() {
         let root = tempfile::tempdir().unwrap();
-        let current = root.path().join("Current").join("MailX");
-        let default = root.path().join("Default").join("MailX");
-        let exe_dir = root.path().join("ProgramFiles").join("MailX");
+        let current = root.path().join("Current").join("MailV");
+        let default = root.path().join("Default").join("MailV");
+        let exe_dir = root.path().join("ProgramFiles").join("MailV");
         let temp_dir = root.path().join("Temp");
         fs::create_dir_all(&current).unwrap();
         fs::create_dir_all(&default).unwrap();
@@ -2137,10 +2137,10 @@ mod tests {
             false,
         )
         .unwrap();
-        assert_eq!(res.resolved_dir, generic.join("MailX"));
+        assert_eq!(res.resolved_dir, generic.join("MailV"));
         assert_eq!(res.action, StorageTargetAction::MigrateToEmpty);
         assert!(
-            !generic.join("MailX").exists(),
+            !generic.join("MailV").exists(),
             "probe must not create empty target dir"
         );
 
@@ -2243,8 +2243,8 @@ mod tests {
     fn startup_migration_copies_verifies_and_whitelist_cleanup_preserves_bootstrap_and_user_files()
     {
         let root = tempfile::tempdir().unwrap();
-        let default_dir = root.path().join("AppData").join("MailX");
-        let target_dir = root.path().join("DriveD").join("MailX");
+        let default_dir = root.path().join("AppData").join("MailV");
+        let target_dir = root.path().join("DriveD").join("MailV");
         fs::create_dir_all(default_dir.join("blobs")).unwrap();
         fs::create_dir_all(default_dir.join("sync-backups")).unwrap();
 
@@ -2312,8 +2312,8 @@ mod tests {
     #[test]
     fn cancelled_startup_migration_rolls_back_target_and_keeps_source_intact() {
         let root = tempfile::tempdir().unwrap();
-        let source_dir = root.path().join("Source").join("MailX");
-        let target_dir = root.path().join("Target").join("MailX");
+        let source_dir = root.path().join("Source").join("MailV");
+        let target_dir = root.path().join("Target").join("MailV");
         fs::create_dir_all(&source_dir).unwrap();
         {
             let db = rusqlite::Connection::open(source_dir.join("mailx.sqlite3")).unwrap();
@@ -2378,8 +2378,8 @@ mod tests {
     #[test]
     fn rejected_corrupt_pick_carries_rejected_path_in_error_message() {
         let root = tempfile::tempdir().unwrap();
-        let current = root.path().join("Current").join("MailX");
-        let corrupt = root.path().join("CorruptPick").join("MailX");
+        let current = root.path().join("Current").join("MailV");
+        let corrupt = root.path().join("CorruptPick").join("MailV");
         fs::create_dir_all(&current).unwrap();
         fs::create_dir_all(&corrupt).unwrap();
         fs::write(corrupt.join("mailx.sqlite3"), b"not sqlite").unwrap();

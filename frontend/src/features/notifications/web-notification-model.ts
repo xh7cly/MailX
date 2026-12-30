@@ -134,7 +134,7 @@ export function formatWebNewMailNotification(
 
   if (!settings.showPreview) {
     return {
-      title: mail.accountName || 'MailX',
+      title: mail.accountName || 'MailV',
       body: t('notifications:newMail', { count }),
       tag,
       open,
@@ -145,7 +145,7 @@ export function formatWebNewMailNotification(
     const from = single.from.name?.trim() || single.from.address.trim()
     const account = mail.accountName.trim()
     const title = !from
-      ? account || 'MailX'
+      ? account || 'MailV'
       : !account || from.toLowerCase() === account.toLowerCase()
         ? from
         : `${from} · ${account}`
@@ -160,7 +160,7 @@ export function formatWebNewMailNotification(
 
   if (messages.length === 0) {
     return {
-      title: mail.accountName || 'MailX',
+      title: mail.accountName || 'MailV',
       body: t('notifications:newMail', { count }),
       tag,
       open,
@@ -183,7 +183,7 @@ export function formatWebNewMailNotification(
           more: count > senders.length ? t('notifications:moreSenders') : '',
         })
   return {
-    title: mail.accountName || 'MailX',
+    title: mail.accountName || 'MailV',
     body,
     tag,
     open,

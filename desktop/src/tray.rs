@@ -213,7 +213,7 @@ fn create(app: &AppHandle, labels: &Labels) -> tauri::Result<TrayMenu> {
     TrayIconBuilder::with_id(ID)
         .icon(image)
         .icon_as_template(cfg!(target_os = "macos"))
-        .tooltip("MailX")
+        .tooltip("MailV")
         .menu(&menu)
         .show_menu_on_left_click(!cfg!(target_os = "windows"))
         .on_menu_event(|app, event| match event.id.as_ref() {
@@ -938,7 +938,7 @@ mod windows_icon {
             return Painted::Absent;
         };
         let tooltip = if unread == 0 {
-            "MailX".to_owned()
+            "MailV".to_owned()
         } else {
             labels.unread.replace("{count}", &unread.to_string())
         };

@@ -1,4 +1,4 @@
-name: MailX Preview for Apple Silicon
+name: MailV for Apple Silicon
 on:
   push:
     branches: [preview/macos-arm64]
@@ -9,7 +9,7 @@ jobs:
   preview:
     if: github.repository == 'xh7cly/MailX' && github.ref == 'refs/heads/preview/macos-arm64'
     runs-on: macos-26-intel
-    timeout-minutes: 45
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v6
         with:
@@ -24,18 +24,18 @@ jobs:
       - name: Verify and package ad hoc build
         run: |
           set -eu
-          app="target/aarch64-apple-darwin/release/bundle/macos/MailX Preview.app"
+          app="target/aarch64-apple-darwin/release/bundle/macos/MailV.app"
           exe=$(plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")
           lipo -verify_arch arm64 "$app/Contents/MacOS/$exe"
-          test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = io.github.xh7cly.mailx.preview
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = io.github.xh7cly.mailv
           codesign --force --deep --sign - "$app"
           codesign --verify --deep --strict "$app"
-          ditto -c -k --keepParent "$app" MailX-Preview-arm64.zip
-          shasum -a 256 MailX-Preview-arm64.zip > SHA256SUMS.txt
+          ditto -c -k --keepParent "$app" MailV-arm64.zip
+          shasum -a 256 MailV-arm64.zip > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: MailX-Preview-arm64
+          name: MailV-arm64
           path: |
-            MailX-Preview-arm64.zip
+            MailV-arm64.zip
             SHA256SUMS.txt
           retention-days: 7

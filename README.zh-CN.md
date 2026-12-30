@@ -1,3 +1,11 @@
+# MailV
+
+基于 [MailX](https://github.com/GuqierMcl/MailX) 的独立 Mac 预览版。支持跨账号搜索附件、一键切换专注收件、查看同步状态。[下载 Apple 芯片版](https://github.com/xh7cly/MailX/releases/tag/mailv-preview-1) · [English](README.md)
+
+下方保留上游项目说明，其中的安装包和更新链接指向原版 MailX。
+
+---
+
 <div align="center">
 
 <img src="branding/logo.svg" alt="MailX Logo" width="112" />

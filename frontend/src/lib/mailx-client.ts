@@ -986,7 +986,7 @@ export interface MailxClient {
   onSettingsChanged(listener: (change: { revision: number }) => void): Promise<() => void>
   /** Shows a sample notification with the saved notification settings. */
   testNotification(): Promise<void>
-  /** Plays one of MailX's own notification sounds; the system sound and none play nothing. */
+  /** Plays one of MailV's own notification sounds; the system sound and none play nothing. */
   previewSound(sound: NotificationSound): Promise<void>
   /** Hears clicks on new-mail notifications: one message, or a whole account's arrivals. */
   onNotificationOpen(listener: (request: NotificationOpen) => void, onReady?: () => void): () => void
@@ -1251,9 +1251,9 @@ export interface MailxClient {
   getMcpClientConfig(): Promise<McpClientConfig>
   /** Lists host-owned client adapters and their configuration state, not live connections. */
   getMcpAgents(): Promise<McpAgent[]>
-  /** Adds only MailX's entry. Replacing a conflicting entry requires an explicit choice. */
+  /** Adds only MailV's entry. Replacing a conflicting entry requires an explicit choice. */
   setupMcpAgent(id: McpAgentId, replace?: boolean): Promise<McpSetupResult>
-  /** Removes only the MailX entry recognized by the selected adapter. */
+  /** Removes only the MailV entry recognized by the selected adapter. */
   removeMcpAgent(id: McpAgentId): Promise<McpSetupResult>
   /** Checks the bridge using initialize/tools/list without reading mail. */
   diagnoseMcp(): Promise<McpDiagnostic>
@@ -1341,7 +1341,7 @@ export function createDesktopClient(): MailxClient {
   const available = isTauri()
   async function call<T>(command: string, args?: Record<string, unknown>): Promise<T> {
     if (!available) {
-      throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailX 桌面应用中管理账号。', field: null })
+      throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailV 桌面应用中管理账号。', field: null })
     }
     let result: ApiResult<T>
     try {
@@ -1419,7 +1419,7 @@ export function createDesktopClient(): MailxClient {
         confirm: Boolean(options?.confirm),
       }),
     async attachmentImagePreview(emailId, attachmentId) {
-      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailX 桌面应用中管理账号。', field: null })
+      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailV 桌面应用中管理账号。', field: null })
       try {
         return await invoke<ArrayBuffer>('attachments_preview_image', { emailId, attachmentId })
       } catch (cause) {
@@ -1427,7 +1427,7 @@ export function createDesktopClient(): MailxClient {
       }
     },
     async bodyImagePreview({ emailId, documentToken, source }) {
-      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailX 桌面应用中管理账号。', field: null })
+      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailV 桌面应用中管理账号。', field: null })
       try {
         return await invoke<ArrayBuffer>('emails_preview_body_image', { emailId, documentToken, source })
       } catch (cause) {
@@ -1513,7 +1513,7 @@ export function createDesktopClient(): MailxClient {
     addClipboardAttachments: (draftId, expectedRevision) =>
       call<ClipboardFilesAdded | null>('attachments_add_clipboard', { request: { draftId, expectedRevision } }),
     async addAttachmentBytes(draftId, expectedRevision, fileName, bytes) {
-      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailX 桌面应用中管理账号。', field: null })
+      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailV 桌面应用中管理账号。', field: null })
       const headers = {
         'x-mailx-draft-id': draftId,
         'x-mailx-expected-revision': String(expectedRevision),
@@ -1534,7 +1534,7 @@ export function createDesktopClient(): MailxClient {
     addInlineImages: (draftId, expectedRevision) =>
       call<{ draft: Draft; inserted: InlineImage[] } | null>('inline_images_add', { request: { draftId, expectedRevision } }),
     async addInlineImageBytes(draftId, expectedRevision, fileName, bytes) {
-      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailX 桌面应用中管理账号。', field: null })
+      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailV 桌面应用中管理账号。', field: null })
       const headers = {
         'x-mailx-draft-id': draftId,
         'x-mailx-expected-revision': String(expectedRevision),
@@ -1553,7 +1553,7 @@ export function createDesktopClient(): MailxClient {
       return result as { draft: Draft; inserted: InlineImage[] }
     },
     async inlineImagePreview(draftId, attachmentId) {
-      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailX 桌面应用中管理账号。', field: null })
+      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailV 桌面应用中管理账号。', field: null })
       try {
         return await invoke<ArrayBuffer>('inline_image_preview', { draftId, attachmentId })
       } catch (cause) {
@@ -1566,7 +1566,7 @@ export function createDesktopClient(): MailxClient {
     saveOpenPgpSecretKeyBackup: (request) => call<AttachmentSaveOutcome>('attachments_save', { openpgpBackup: request }),
     addSignatureImages: () => call<StagedSignatureImage[] | null>('signatures_add_image'),
     async addSignatureImageBytes(fileName, bytes) {
-      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailX 桌面应用中管理账号。', field: null })
+      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailV 桌面应用中管理账号。', field: null })
       const headers = { 'x-mailx-file-name': encodeURIComponent(fileName) }
       let result: unknown
       try {
@@ -1581,7 +1581,7 @@ export function createDesktopClient(): MailxClient {
       return result as StagedSignatureImage
     },
     async signatureImagePreview(signatureId, imageId) {
-      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailX 桌面应用中管理账号。', field: null })
+      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailV 桌面应用中管理账号。', field: null })
       try {
         return await invoke<ArrayBuffer>('signatures_image_preview', { signatureId, imageId })
       } catch (cause) {
@@ -1590,7 +1590,7 @@ export function createDesktopClient(): MailxClient {
     },
     addTemplateAttachments: () => call<StagedTemplateAttachment[] | null>('templates_add_attachments'),
     async templateImagePreview(templateId, imageId) {
-      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailX 桌面应用中管理账号。', field: null })
+      if (!available) throw new MailxClientError({ code: 'hostUnavailable', message: '请在 MailV 桌面应用中管理账号。', field: null })
       try {
         return await invoke<ArrayBuffer>('templates_image_preview', { templateId, imageId })
       } catch (cause) {

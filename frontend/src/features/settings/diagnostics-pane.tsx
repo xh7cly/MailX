@@ -61,7 +61,7 @@ function formatBytes(bytes: number): string {
 
 /** Builds a plain-text summary of the fixed, privacy-safe recent error entries for pasting into an issue report. */
 function formatErrorSummary(data: DiagnosticsOverview): string {
-  const header = `MailX ${__APP_VERSION__} — ${data.entryCount} events, ${data.errorCount} errors`
+  const header = `MailV ${__APP_VERSION__} — ${data.entryCount} events, ${data.errorCount} errors`
   const lines = data.recentErrors.map((entry) => (
     entry.detail
       ? `- [${entry.timestamp}] ${entry.event} (${entry.detail})`
@@ -74,7 +74,7 @@ function formatErrorSummary(data: DiagnosticsOverview): string {
  * Local diagnostic logs subpage under About: summarizes typed records stored
  * under `logs/`, lets the user copy a short error summary or export the full
  * `.jsonl` file via the native save dialog, and folds the field disclosure by
- * default to match MailX's calm settings rhythm.
+ * default to match MailV's calm settings rhythm.
  */
 export function DiagnosticsPane({ client }: { client: MailxClient }) {
   const { t } = useTranslation('settings')

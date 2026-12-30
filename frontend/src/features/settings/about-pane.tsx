@@ -52,7 +52,8 @@ export function AboutPane({ client, onReplayOnboarding, onOpenDiagnostics }: {
       <div className={`${SETTINGS_CARD_CLASS} flex items-center gap-4 p-4`}>
         <img src={appLogoUrl(appIcon)} alt={t('aboutPage.logo')} width={64} height={64} className="size-16 shrink-0" />
         <div className="min-w-0 flex-1">
-          <h3 className="text-2xl font-semibold tracking-tight">MailX</h3>
+          <h3 className="text-2xl font-semibold tracking-tight">MailV</h3>
+          <p className="text-xs text-muted-foreground">MailX · GuqierMcl &amp; contributors · Apache-2.0</p>
           <p className="mt-1 text-xs text-muted-foreground">{t('version')} <span className="select-text tabular-nums">{__APP_VERSION__}</span></p>
         </div>
         {inAppUpdate && <InstalledReleaseNotesButton />}
