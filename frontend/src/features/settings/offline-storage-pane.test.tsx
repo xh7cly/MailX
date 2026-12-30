@@ -111,7 +111,7 @@ describe('offline storage settings', () => {
 
     // Old directory whitelist cleanup.
     await userEvent.click(screen.getByRole('button', { name: '清理旧目录数据' }))
-    const cleanupDialog = await screen.findByRole('dialog', { name: '清理旧存储位置的 MailX 数据？' })
+    const cleanupDialog = await screen.findByRole('dialog', { name: '清理旧存储位置的 MailV 数据？' })
     await userEvent.click(within(cleanupDialog).getByRole('button', { name: '确认清理' }))
     await waitFor(() => expect(client.cleanupPreviousStorageLocation).toHaveBeenCalledWith(false))
     expect(toast.success).toHaveBeenCalledWith('已清理旧存储位置的历史数据')

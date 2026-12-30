@@ -67,7 +67,7 @@ describe('Declarative Web instance branding', () => {
   it('explains the server connection when choosing a self-hosted model', async () => {
     renderWebOnboarding('ai')
     const option = await screen.findByRole('option', { name: /Ollama/ })
-    expect(screen.getByText(/localhost 指运行 MailX 的服务器或容器/)).toBeVisible()
+    expect(screen.getByText(/localhost 指运行 MailV 的服务器或容器/)).toBeVisible()
     expect(screen.getByText('配置远程 MCP')).toBeVisible()
     expect(screen.queryByText(/这台电脑|本机直连|系统密码库/)).toBeNull()
     fireEvent.click(option)

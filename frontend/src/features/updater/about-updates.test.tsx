@@ -37,7 +37,7 @@ describe('the About page', () => {
     const { client, dialog } = renderAbout(snapshot)
     expect(await within(dialog).findByRole('switch', { name: '自动更新' })).toHaveAttribute('aria-disabled', 'true')
     expect(within(dialog).getByRole('switch', { name: '自动更新' })).not.toBeChecked()
-    expect(within(dialog).getByText('当前安装方式不支持应用内更新，请从 GitHub 下载新版本，或使用安装 MailX 时的包管理器更新。')).toBeInTheDocument()
+    expect(within(dialog).getByText('当前安装方式不支持应用内更新，请从 GitHub 下载新版本，或使用安装 MailV 时的包管理器更新。')).toBeInTheDocument()
     expect(within(dialog).getByRole('button', { name: '检查更新' })).toBeEnabled()
     await userEvent.click(within(dialog).getByRole('switch', { name: '自动更新' }))
     expect(client.updateSettings).not.toHaveBeenCalled()
@@ -104,7 +104,7 @@ describe('the About page', () => {
   it('links to the update when one is found', async () => {
     const { dialog } = renderAbout({ canInstall: true, phase: 'available', version: '0.2.0', current: '0.1.0', notes: null, date: null })
     await userEvent.click(await within(dialog).findByRole('button', { name: '有可用更新：0.2.0' }))
-    expect(await screen.findByRole('dialog', { name: 'MailX 0.2.0' })).toBeInTheDocument()
+    expect(await screen.findByRole('dialog', { name: 'MailV 0.2.0' })).toBeInTheDocument()
   })
 
   it('shows a failed check with a retry', async () => {
@@ -133,14 +133,14 @@ describe('the About page', () => {
     })
     expect(await within(dialog).findByText('正在下载 0.2.0（45%）…')).toBeInTheDocument()
     await userEvent.click(within(dialog).getByRole('button', { name: '查看进度' }))
-    const progressDialog = await screen.findByRole('dialog', { name: 'MailX 0.2.0' })
+    const progressDialog = await screen.findByRole('dialog', { name: 'MailV 0.2.0' })
     await userEvent.click(within(progressDialog).getByRole('button', { name: '关闭' }))
-    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'MailX 0.2.0' })).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'MailV 0.2.0' })).not.toBeInTheDocument())
 
     await userEvent.click(within(dialog).getByRole('button', { name: '本次更新内容' }))
-    const notesDialog = await screen.findByRole('dialog', { name: '已更新至 MailX 0.1.0' })
+    const notesDialog = await screen.findByRole('dialog', { name: '已更新至 MailV 0.1.0' })
     await userEvent.click(within(notesDialog).getAllByRole('button', { name: '关闭' })[0])
-    await waitFor(() => expect(screen.queryByRole('dialog', { name: '已更新至 MailX 0.1.0' })).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: '已更新至 MailV 0.1.0' })).not.toBeInTheDocument())
 
     act(() => emit({ canInstall: true, phase: 'ready', version: '0.2.0', current: '0.1.0', notes: null, date: null }))
     await userEvent.click(await within(dialog).findByRole('button', { name: '立即重启' }))

@@ -10,7 +10,7 @@ import type { UpdateSnapshot } from './types'
 import { UpdaterProvider } from './updater-provider'
 
 const installed = { canInstall: true, phase: 'idle', installedUpdateVersion: '0.2.0' } satisfies UpdateSnapshot
-const title = 'MailX 已更新至 0.2.0'
+const title = 'MailV 已更新至 0.2.0'
 
 function chrome(focused: boolean): WindowChrome {
   return { platform: 'macos', leading: [], trailing: [], translucent: false, state: { focused, maximized: false, fullscreen: false } }
@@ -99,7 +99,7 @@ describe('installed update notice', () => {
 
     await userEvent.click(within(notice).getByRole('button', { name: '更新说明' }))
     expect(client.openExternalLink).not.toHaveBeenCalled()
-    const modal = await screen.findByRole('dialog', { name: '已更新至 MailX 0.2.0' })
+    const modal = await screen.findByRole('dialog', { name: '已更新至 MailV 0.2.0' })
     expect(within(modal).getByText('🚀 新功能')).toBeInTheDocument()
     expect(within(modal).getByText('更快的邮件同步。')).toBeInTheDocument()
     expect(within(modal).queryByText(/Faster sync/)).not.toBeInTheDocument()

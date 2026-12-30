@@ -74,12 +74,12 @@ describe('the self-hosted Web update notice', () => {
     await waitFor(() => expect(client.getUpdateState).toHaveBeenCalled())
 
     act(() => emit(available))
-    const button = await screen.findByRole('button', { name: 'MailX 0.10.0 可用' })
-    expect(screen.queryByRole('dialog', { name: 'MailX 0.10.0' })).not.toBeInTheDocument()
-    expect(screen.queryByText('MailX 0.10.0 可用', toastText)).not.toBeInTheDocument()
+    const button = await screen.findByRole('button', { name: 'MailV 0.10.0 可用' })
+    expect(screen.queryByRole('dialog', { name: 'MailV 0.10.0' })).not.toBeInTheDocument()
+    expect(screen.queryByText('MailV 0.10.0 可用', toastText)).not.toBeInTheDocument()
 
     await userEvent.click(button)
-    const dialog = await screen.findByRole('dialog', { name: 'MailX 0.10.0' })
+    const dialog = await screen.findByRole('dialog', { name: 'MailV 0.10.0' })
     expect(within(dialog).getByText('Faster sync')).toBeInTheDocument()
     expect(within(dialog).getByText('0.9.7 → 0.10.0')).toBeInTheDocument()
     expect(within(dialog).getByText('请通过更新容器镜像或服务端程序升级此自托管实例。')).toBeInTheDocument()
@@ -96,9 +96,9 @@ describe('the self-hosted Web update notice', () => {
 
   it('shows the title-bar button for an already available version without an automatic toast or modal', async () => {
     const { client } = setupTitleBar(available)
-    expect(await screen.findByRole('button', { name: 'MailX 0.10.0 可用' })).toBeInTheDocument()
-    expect(screen.queryByRole('dialog', { name: 'MailX 0.10.0' })).not.toBeInTheDocument()
-    expect(screen.queryByText('MailX 0.10.0 可用', toastText)).not.toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'MailV 0.10.0 可用' })).toBeInTheDocument()
+    expect(screen.queryByRole('dialog', { name: 'MailV 0.10.0' })).not.toBeInTheDocument()
+    expect(screen.queryByText('MailV 0.10.0 可用', toastText)).not.toBeInTheDocument()
     expect(client.checkForUpdates).not.toHaveBeenCalled()
   })
 
@@ -120,12 +120,12 @@ describe('the self-hosted Web update notice', () => {
 
     await userEvent.click(await within(settings).findByRole('button', { name: '检查更新' }))
     expect(client.checkForUpdates).toHaveBeenCalledOnce()
-    const dialog = await screen.findByRole('dialog', { name: 'MailX 0.10.0' })
+    const dialog = await screen.findByRole('dialog', { name: 'MailV 0.10.0' })
     expect(within(dialog).getByRole('button', { name: '在 GitHub 查看' })).toBeInTheDocument()
     expect(await within(settings).findByText('有可用更新：0.10.0')).toBeInTheDocument()
     await userEvent.click(within(dialog).getAllByRole('button', { name: '关闭' })[0])
     await userEvent.click(await within(settings).findByRole('button', { name: '查看更新' }))
-    expect(await screen.findByRole('dialog', { name: 'MailX 0.10.0' })).toBeInTheDocument()
+    expect(await screen.findByRole('dialog', { name: 'MailV 0.10.0' })).toBeInTheDocument()
   })
 
   it('reports up to date on the self-hosted About page after a manual check', async () => {

@@ -121,12 +121,12 @@ describe('settings dialog', () => {
     expect(within(nav).queryByRole('button', { name: '关于' })).not.toBeInTheDocument()
   })
 
-  it('opens About from the MailX name and version at the foot of the navigation', async () => {
+  it('opens About from the MailV name and version at the foot of the navigation', async () => {
     const client = testClient()
     render(<UpdaterProvider client={client}><SettingsDialog client={client} target={{ section: 'general' }} onClose={() => undefined} /></UpdaterProvider>)
     const dialog = screen.getByRole('dialog', { name: '设置' })
     const about = within(dialog).getByRole('button', { name: '关于' })
-    expect(about).toHaveTextContent('MailX')
+    expect(about).toHaveTextContent('MailV')
     expect(about).not.toHaveAttribute('aria-current')
     await userEvent.click(about)
     expect(within(dialog).getByRole('heading', { name: '关于' })).toBeInTheDocument()

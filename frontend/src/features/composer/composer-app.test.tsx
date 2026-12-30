@@ -198,7 +198,7 @@ describe('composer window', () => {
     fireEvent.change(text, { target: { value: 'x' } })
     await act(async () => { handlers.quit() })
     const dialog = await screen.findByRole('alertdialog')
-    expect(dialog).toHaveTextContent('已取消退出 MailX')
+    expect(dialog).toHaveTextContent('已取消退出 MailV')
     expect(client.cancelComposerClose).toHaveBeenCalledWith(1)
     expect(client.closeComposer).not.toHaveBeenCalled()
     client.updateDraft.mockResolvedValue(draft({ bodyHtml: 'x', revision: 2 }))

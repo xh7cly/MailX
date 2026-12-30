@@ -781,7 +781,7 @@ describe('add account wizard', () => {
       await toSignInStep(dialog, MICROSOFT_PERSONAL_PROVIDER)
       expect(within(dialog).getByText('第 2 步，共 3 步')).toBeInTheDocument()
       expect(within(dialog).getByText('添加 Outlook 邮箱')).toBeInTheDocument()
-      expect(within(dialog).getByText('MailX 会在浏览器中打开微软的登录页面。')).toBeInTheDocument()
+      expect(within(dialog).getByText('MailV 会在浏览器中打开微软的登录页面。')).toBeInTheDocument()
       expect(within(dialog).queryByLabelText('邮箱地址')).not.toBeInTheDocument()
       expect(within(dialog).queryByLabelText('IMAP 主机')).not.toBeInTheDocument()
       expect(within(dialog).queryByLabelText('收发密码')).not.toBeInTheDocument()
@@ -917,7 +917,7 @@ describe('add account wizard', () => {
     it.each([
       ['oauthUsePersonalEntry', /请改用“Outlook”入口添加/],
       ['oauthUseOrganizationEntry', /请改用“Microsoft 365 \/ Exchange”入口添加/],
-      ['oauthAuthorizationDenied', /登录时没有允许 MailX 访问邮箱/],
+      ['oauthAuthorizationDenied', /登录时没有允许 MailV 访问邮箱/],
       ['oauthNetwork', /暂时连不上邮箱服务商/],
     ] as const)('shows a plain message on step 2 for %s and lets the user sign in again', async (code, text) => {
       const client = testClient()

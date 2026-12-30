@@ -38,7 +38,7 @@ describe('main window close choice', () => {
   it('asks without remembering, and resets the checkbox on the next close request', async () => {
     const { client, publish } = fixture()
     render(<LifecycleProvider client={client}><p>Main window</p></LifecycleProvider>)
-    expect(await screen.findByRole('dialog', { name: '关闭 MailX 后如何处理？' })).toBeInTheDocument()
+    expect(await screen.findByRole('dialog', { name: '关闭 MailV 后如何处理？' })).toBeInTheDocument()
     expect(screen.getByRole('checkbox', { name: '记住我的选择，不再询问' })).not.toBeChecked()
     await userEvent.click(screen.getByRole('button', { name: '最小化到系统托盘' }))
     expect(client.resolveClose).toHaveBeenCalledWith({ requestId: 1, action: 'background', remember: false })
@@ -135,7 +135,7 @@ describe('main window close choice', () => {
     await i18n.changeLanguage('en')
     const { client } = fixture()
     render(<LifecycleProvider client={client}><p>Main window</p></LifecycleProvider>)
-    expect(await screen.findByRole('dialog', { name: 'What should happen when you close MailX?' })).toBeInTheDocument()
+    expect(await screen.findByRole('dialog', { name: 'What should happen when you close MailV?' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Minimize to system tray' })).toBeInTheDocument()
     expect(screen.getByRole('checkbox', { name: 'Remember my choice and do not ask again' })).not.toBeChecked()
   })
@@ -250,10 +250,10 @@ describe('main window quit acknowledgement', () => {
     const { client, publish } = fixture({ closeRequestId: null })
     client.quit.mockImplementation(async () => { publish({ quitting: true, quitRequestId: 31 }) })
     render(<LifecycleProvider client={client}><SettingsDialog client={testClient()} target={{ section: 'general' }} onClose={() => undefined} /></LifecycleProvider>)
-    await userEvent.click(await screen.findByRole('button', { name: '退出 MailX' }))
+    await userEvent.click(await screen.findByRole('button', { name: '退出 MailV' }))
     expect(client.quit).toHaveBeenCalledOnce()
     await waitFor(() => expect(client.confirmQuit).toHaveBeenCalledWith(31))
-    expect(screen.queryByRole('dialog', { name: '正在退出 MailX' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('dialog', { name: '正在退出 MailV' })).not.toBeInTheDocument()
   })
 
   it('flushes inline draft saves before confirming a background release', async () => {

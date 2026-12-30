@@ -48,7 +48,7 @@ describe('startup gate', () => {
     expect(screen.queryByText('ready content')).not.toBeInTheDocument()
     expect(client.listAccounts).not.toHaveBeenCalled()
     await act(async () => { pending.resolve({ state: 'ready', revision: 1 }) })
-    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: '欢迎使用 MailX' })).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('heading', { level: 1, name: '欢迎使用 MailV' })).toBeInTheDocument())
     expect(screen.getByText('ready content')).toBeInTheDocument()
     expect(client.listAccounts).toHaveBeenCalledTimes(1)
   })
@@ -77,7 +77,7 @@ describe('startup gate', () => {
     await waitFor(() => expect(client.getStartupStatus).toHaveBeenCalledTimes(1))
     await new Promise((resolve) => setTimeout(resolve, 550))
     await waitFor(() => expect(client.getStartupStatus).toHaveBeenCalledTimes(2))
-    expect(await screen.findByRole('heading', { level: 1, name: '欢迎使用 MailX' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: '欢迎使用 MailV' })).toBeInTheDocument()
     await new Promise((resolve) => setTimeout(resolve, 550))
     expect(client.getStartupStatus).toHaveBeenCalledTimes(2)
   })
@@ -232,7 +232,7 @@ describe('startup gate', () => {
     await userEvent.click(screen.getByRole('button', { name: '恢复默认位置' }))
     const dialog = await screen.findByRole('dialog', { name: '恢复为系统默认数据目录？' })
     await userEvent.click(dialog.querySelector('button:last-child')!)
-    expect(await screen.findByText(/不是有效的当前版本 MailX 数据库/)).toBeInTheDocument()
+    expect(await screen.findByText(/不是有效的当前版本 MailV 数据库/)).toBeInTheDocument()
   })
 
   it('offers one-click database repair when startup fails with storageCorrupt and displays rejected pick path', async () => {

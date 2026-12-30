@@ -471,7 +471,7 @@ describe('HttpMailxClient and WebAuthGate', () => {
     if (source === 'manual') {
       expect(await screen.findByText(/Unable to authorize MCP access|无法完成 MCP 授权/)).toBeVisible()
       expect(screen.queryByRole('button', approve)).toBeNull()
-      expect(screen.getByRole('button', { name: /Back to MailX|返回 MailX/i })).toBeVisible()
+      expect(screen.getByRole('button', { name: /Back to MailV|返回 MailV/i })).toBeVisible()
       expect(fetchMock).toHaveBeenCalledTimes(3)
       expect(assign).not.toHaveBeenCalled()
       return
@@ -642,7 +642,7 @@ describe('HttpMailxClient and WebAuthGate', () => {
     render(<McpOAuthConsentPage owner={owner} />)
     expect(await screen.findByText(/请确认内置 OAuth 已开启|Check that built-in OAuth is enabled/)).toBeVisible()
     expect(screen.queryByText('Unknown client_id')).toBeNull()
-    expect(screen.getByRole('button', { name: /Back to MailX|返回 MailX/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Back to MailV|返回 MailV/i })).toBeInTheDocument()
   })
 
   it('validates local password byte bounds and confirmation after trimming outer whitespace', () => {

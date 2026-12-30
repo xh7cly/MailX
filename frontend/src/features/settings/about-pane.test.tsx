@@ -108,7 +108,7 @@ describe('About project links', () => {
     })
     renderAbout(client)
     await waitFor(() => {
-      expect(screen.getByAltText('MailX 标志')).toHaveAttribute('src', expect.stringMatching(/logo-light\.svg$/))
+      expect(screen.getByAltText('MailV 标志')).toHaveAttribute('src', expect.stringMatching(/logo-light\.svg$/))
     })
   })
 })

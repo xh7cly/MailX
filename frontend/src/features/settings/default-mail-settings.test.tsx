@@ -96,7 +96,7 @@ describe('default email app settings', () => {
       opensSystemSettings: false,
     })
     render(<DefaultMailSettings client={client} />)
-    expect(await screen.findByText(/请在安装后的 MailX 中设置默认邮件应用/)).toBeInTheDocument()
+    expect(await screen.findByText(/请在安装后的 MailV 中设置默认邮件应用/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '设为默认' })).toBeDisabled()
   })
 })

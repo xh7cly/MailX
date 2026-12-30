@@ -275,7 +275,7 @@ async function openOutbox(entry: OutboxItem) {
 
 describe('outbox items', () => {
   it.each([
-    ['notNeeded', 'MailX 未保存到服务器'],
+    ['notNeeded', 'MailV 未保存到服务器'],
     ['pending', '正在保存'],
     ['written', '已保存'],
   ] as const)('accepted: shows the %s copy state', async (copyStatus, label) => {

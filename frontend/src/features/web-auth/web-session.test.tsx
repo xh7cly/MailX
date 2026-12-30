@@ -1135,7 +1135,7 @@ describe('Session rechecks', () => {
     await screen.findByText(owner.email)
     fetch.mockResolvedValueOnce(failure('csrf_invalid', 403))
     fireEvent.focus(window)
-    expect(await screen.findByText('此地址已无法访问工作台，请使用当前允许的地址打开 MailX。')).toBeVisible()
+    expect(await screen.findByText('此地址已无法访问工作台，请使用当前允许的地址打开 MailV。')).toBeVisible()
     expect(screen.queryByText(owner.email)).toBeNull()
     expect(getActiveCsrfToken()).toBeNull()
     expect(discard).toHaveBeenCalledOnce()
