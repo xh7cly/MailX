@@ -281,6 +281,9 @@ impl UpdaterState {
 }
 
 fn can_install(app: &AppHandle) -> bool {
+    if app.config().identifier == "io.github.xh7cly.mailx.preview" {
+        return false;
+    }
     #[cfg(target_os = "linux")]
     {
         !crate::storage_location::PORTABLE_BUILD && app.env().appimage.is_some()

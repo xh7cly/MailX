@@ -42,7 +42,7 @@ use self::migration::{
 /// Folder under the platform's application data location (the parent of Tauri's
 /// `app_data_dir()`: Application Support on macOS, `%APPDATA%` on Windows,
 /// `~/.local/share` on Linux).
-pub(crate) const DATA_DIR_NAME: &str = "MailX";
+pub(crate) const DATA_DIR_NAME: &str = "MailX Preview";
 
 /// Subdirectory beside the executable used by compile-time portable builds.
 pub(crate) const PORTABLE_DATA_DIR_NAME: &str = "data";
@@ -51,7 +51,7 @@ pub(crate) const PORTABLE_DATA_DIR_NAME: &str = "data";
 pub(crate) const PORTABLE_WEBVIEW_DIR_NAME: &str = "webview";
 
 /// Service name of every credential in the system store for normal installed builds.
-pub(crate) const SECRET_SERVICE: &str = "MailX";
+pub(crate) const SECRET_SERVICE: &str = "MailX Preview";
 
 /// Isolated credential service name for compile-time portable builds so a
 /// portable copy can never touch an installed MailX's passwords on the same PC.
