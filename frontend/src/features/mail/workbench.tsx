@@ -21,7 +21,7 @@ import { Accessibility } from '@dnd-kit/dom'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { File01Icon, Mail01Icon, MailUpload01Icon } from '@hugeicons/core-free-icons'
 import { hashKey, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
-import type { Account, AccountSyncState, ConversationPage, EmailListQuery, EmailSummary, Folder, FolderRole, MailAddress, MailCategory, MailCategoryDef, MailProfile, MailTag, OutboxItem, ReminderViewFilter, SidebarSettings } from '@/generated/accounts'
+import type { Account, AccountSyncState, ConversationPage, EmailListQuery, EmailSummary, Folder, FolderRole, InboxView, MailAddress, MailCategory, MailCategoryDef, MailProfile, MailTag, OutboxItem, ReminderViewFilter, SidebarSettings } from '@/generated/accounts'
 import { cn } from '@/lib/utils'
 import { toast } from '@/components/ui/toast'
 import { usePanelRef, type PanelImperativeHandle } from 'react-resizable-panels'
@@ -38,6 +38,8 @@ import { CommandPalette } from './command-palette'
 import { MailSearch } from './mail-search'
 import { localDateFromKey, readSavedSearchScope, resolveDateSearch, writeSavedSearchScope, type MailSearchQuery, type SearchScopeMode } from './date-search'
 import { buildFieldQueryParams, hasActiveMailSearch } from './search-operators'
+import { AttachmentCenterButton } from './attachment-center'
+import { focusInboxToggle, summarizeMailSync } from './focus-inbox-state'
 import { useLocalDate } from './use-local-date'
 import { neighborAfterRemoval, type SavedThreadUiState, type ThreadMode } from './conversation-state'
 import { useBodyDownloadQueue } from './body-download-queue'
@@ -1113,6 +1115,7 @@ export function Workbench({ client }: { client: MailxClient }) {
   const focusedInboxSetting = inboxViewSetting === 'focused'
   const splitInboxSetting = inboxViewSetting === 'split'
   const prevFocusedInboxRef = useRef(focusedInboxSetting)
+  const focusRestoreViewRef = useRef<InboxView>('simple')
   useEffect(() => {
     if (prevFocusedInboxRef.current && !focusedInboxSetting) {
       setCategoryView(null)
@@ -4237,6 +4240,24 @@ export function Workbench({ client }: { client: MailxClient }) {
     : activeProfile
       ? undefined
       : t('profiles:allAccounts')
+  const inboxSyncSummary = summarizeMailSync(
+    (selectedAccountId ? profileAccounts.filter((account) => account.id === selectedAccountId) : profileAccounts)
+      .filter((account) => account.authentication.kind !== 'local')
+      .map((account) => ({
+        id: account.id,
+        displayName: account.displayName,
+        sync: currentSyncStates[account.id],
+      })),
+  )
+  const changeInboxView = (inboxView: InboxView) => {
+    if (inboxView !== 'focused') focusRestoreViewRef.current = inboxView
+    else if (inboxViewSetting !== 'focused') focusRestoreViewRef.current = inboxViewSetting
+    updateMailSettings.mutate({ inboxView }, {
+      onError: (error) => {
+        toast.error(t('settings:saveFailed'), { description: errorText(error) })
+      },
+    })
+  }
 
   // What the next message to the assistant is about: the draft being written, the emails picked in
   // the list, the draft previewed, or the email open in the reader (ai-chat-ui.md 5.1).
@@ -4592,6 +4613,19 @@ export function Workbench({ client }: { client: MailxClient }) {
             onClear={() => setSearch(EMPTY_SEARCH)}
           />
         </TitleBarActions>
+        <AttachmentCenterButton
+          client={client}
+          accountIds={profileAccountIds}
+          accounts={profileAccounts}
+          onOpenEmail={(email) => openOutsideProfile(email.accountId, () => {
+            if (!isMailView(activeMailbox)) {
+              showMailbox({ kind: 'unified', role: 'inbox' })
+              setSearch(EMPTY_SEARCH)
+              setFilter('all')
+            }
+            openEmail(email, undefined, { preferEntry: true })
+          })}
+        />
         <FailureBoundary area="app" onFailure={reportFailureTo(client)}>
           <RemindersTitleButton
             items={reminders.due}
@@ -5029,13 +5063,17 @@ export function Workbench({ client }: { client: MailxClient }) {
               } : undefined}
               inboxViewControl={inboxView && !showingCategoryList && !globalSearchActive ? {
                 value: inboxViewSetting,
-                onChange: (inboxView) => {
-                  updateMailSettings.mutate({ inboxView }, {
-                    onError: (error) => {
-                      toast.error(t('settings:saveFailed'), { description: errorText(error) })
-                    },
-                  })
+                onChange: changeInboxView,
+                focusInbox: {
+                  active: focusedInboxSetting,
+                  onToggle: () => {
+                    const toggled = focusInboxToggle(inboxViewSetting, focusRestoreViewRef.current)
+                    focusRestoreViewRef.current = toggled.restore
+                    changeInboxView(toggled.next)
+                  },
                 },
+                syncSummary: inboxSyncSummary,
+                onRefreshSync: (accountId) => client.refreshSync(accountId),
                 groupConversations: {
                   checked: conversationMode === 'listAndReader',
                   onChange: (checked) => {

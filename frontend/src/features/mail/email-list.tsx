@@ -44,6 +44,8 @@ import { resolveSwipeAction, useInboxSwipe, type InboxSwipe } from './inbox-swip
 import { EmailCard, type RowClick, type RowHoverController } from './email-card'
 import { categoryIconElement } from './category-utils'
 import { InboxViewCards } from './inbox-view-picker'
+import { FocusInboxBar } from './focus-inbox-bar'
+import type { FocusInboxControl, MailSyncSummary } from './focus-inbox-state'
 import { SplitInboxBar, type SplitInboxBarProps } from './split-inbox-bar'
 import { useBodyWarmup } from './use-body-warmup'
 import type { MailDragData } from './folder-dnd'
@@ -100,6 +102,12 @@ export type CategoryHeading = {
 export type InboxViewControl = {
   value: InboxView
   onChange: (value: InboxView) => void
+  /** Compact Focus Inbox shortcut shown on base Inbox views. */
+  focusInbox?: FocusInboxControl
+  /** Real sync state for the current account (or a multi-account summary). */
+  syncSummary?: MailSyncSummary | null
+  /** Existing manual refresh action for a single account. */
+  onRefreshSync?: (accountId: string) => Promise<void>
   groupConversations?: {
     checked: boolean
     onChange: (checked: boolean) => void
@@ -570,6 +578,13 @@ export function EmailList(props: EmailListProps) {
           </>
         )}
       </div>
+      {!selecting && props.inboxViewControl && (props.inboxViewControl.focusInbox || props.inboxViewControl.syncSummary) && (
+        <FocusInboxBar
+          focus={props.inboxViewControl.focusInbox}
+          sync={props.inboxViewControl.syncSummary}
+          onRefreshSync={props.inboxViewControl.onRefreshSync}
+        />
+      )}
       {!selecting && props.splitInbox && (
         <SplitInboxBar {...props.splitInbox} />
       )}
