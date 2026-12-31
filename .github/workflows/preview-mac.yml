@@ -32,8 +32,9 @@ jobs:
           set -eu
           app="target/aarch64-apple-darwin/release/bundle/macos/MailV.app"
           exe=$(plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")
-          lipo -verify_arch arm64 "$app/Contents/MacOS/$exe"
+          lipo "$app/Contents/MacOS/$exe" -verify_arch arm64
           test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = io.github.xh7cly.mailv
+          cp LICENSE NOTICE "$app/Contents/Resources/"
           codesign --force --deep --sign - "$app"
           codesign --verify --deep --strict "$app"
           ditto -c -k --keepParent "$app" MailV-arm64.zip
