@@ -178,7 +178,10 @@ describe('workbench event stream gaps', () => {
     const syncing = exampleSyncState({ phase: 'syncing', folders: [exampleFolderSyncState('inbox')] })
     client.listSyncStates.mockResolvedValue([syncing])
     const openStream = renderBeforeStreamOpen(client)
-    await screen.findByRole('button', { name: `正在同步 ${account.displayName}` })
+    // The sidebar and inbox toolbar both report the same active account.
+    const syncButtons = await screen.findAllByRole('button', { name: `正在同步 ${account.displayName}` })
+    expect(syncButtons).toHaveLength(2)
+    for (const button of syncButtons) expect(button).toBeVisible()
     await listRow('steady')
     const reads = client.listEmails.mock.calls.length
     const snapshots = client.listSyncStates.mock.calls.length

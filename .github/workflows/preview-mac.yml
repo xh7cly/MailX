@@ -9,7 +9,13 @@ jobs:
   preview:
     if: github.repository == 'xh7cly/MailX' && github.ref == 'refs/heads/preview/macos-arm64'
     runs-on: macos-26-intel
-    timeout-minutes: 65
+    timeout-minutes: 145
+    env:
+      # A standalone trial build. Avoid expensive cross-target optimization.
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: "0"
+      CARGO_PROFILE_RELEASE_DEBUG: "0"
+      CARGO_PROFILE_RELEASE_STRIP: "symbols"
+      CARGO_PROFILE_RELEASE_LTO: "false"
     steps:
       - uses: actions/checkout@v6
         with:

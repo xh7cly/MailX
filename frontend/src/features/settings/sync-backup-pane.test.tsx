@@ -180,7 +180,7 @@ describe('SyncBackupPane', () => {
     await userEvent.type(restorePass, 'backup-secret-1')
     await userEvent.click(screen.getByRole('button', { name: '解密并预览' }))
     const previewMeta = await screen.findByTestId('e2ee-preview-meta')
-    expect(previewMeta).toHaveTextContent('MailX v0.8.0')
+    expect(previewMeta).toHaveTextContent('MailV v0.8.0')
     expect(previewMeta).toHaveTextContent('手动加密备份')
     expect(previewMeta).toHaveTextContent('dev_mock0001')
     await userEvent.click(screen.getByRole('button', { name: '确认恢复' }))
