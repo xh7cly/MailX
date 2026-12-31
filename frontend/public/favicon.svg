@@ -1,18 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="64 64 896 896"><defs>
-    <linearGradient id="fav-mailx-plate" x1="512" y1="65" x2="512" y2="959" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#26282E"/>
-      <stop offset="45%" stop-color="#17181C"/>
-      <stop offset="100%" stop-color="#0E0F12"/>
-    </linearGradient>
-    <linearGradient id="fav-mailx-rim" x1="512" y1="65" x2="512" y2="959" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    <linearGradient id="fav-mailx-plate" x1="0.12" y1="0" x2="0.85" y2="1">
+      <stop stop-color="#009EAC"/>
+      <stop offset=".5" stop-color="#00648C"/>
+      <stop offset="1" stop-color="#062F62"/>
     </linearGradient>
   </defs>
   <rect x="65" y="65" width="894" height="894" rx="207" fill="url(#fav-mailx-plate)"/>
-  <rect x="69" y="69" width="886" height="886" rx="203" fill="none" stroke="url(#fav-mailx-rim)" stroke-width="8"/>
   <g>
-    <path fill="#929BB0" d="M339 569.608L398.629 520.874L456.949 568.78L338.712 665.416A51 51 0 0 0 339 660ZM479.179 455.039L488.585 447.351A37 37 0 0 1 535.415 447.351L544.821 455.039L512 482ZM685 569.608L685 660A51 51 0 0 0 685.288 665.416L567.051 568.78L625.371 520.874Z"/>
-    <path fill="#F8FAFC" d="M251 660L251 364A37 37 0 0 1 311.485 335.409L512 500.118L712.515 335.409A37 37 0 0 1 773 364L773 660A37 37 0 0 1 699 660L699 442.275L535.485 576.591A37 37 0 0 1 488.515 576.591L325 442.275L325 660A37 37 0 0 1 251 660Z"/>
+    <path fill="#60F2D0" d="M251 298Q241 283 262 283H644L479 471Q465 487 450 474Z"/>
+    <path fill="#F8FAFC" d="M216 353L447 551Q462 564 477 547L695 298Q710 281 732 281H812Q831 281 821 299L536 738Q483 818 428 743L202 371Q193 352 216 353Z"/>
   </g></svg>

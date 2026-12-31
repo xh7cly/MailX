@@ -16,7 +16,7 @@ const master = readFileSync(join(root, "branding/logo.svg"), "utf8");
 const artwork = master.replace(/^[\s\S]*?<svg\b[^>]*>/, "").replace(/<\/svg>\s*$/, "")
   .replace(/<(title|desc)\b[^>]*>[\s\S]*?<\/\1>/g, "").trim();
 const glyph = artwork.match(/<g\b[\s\S]*<\/g>/)?.[0];
-if (!glyph || !/viewBox="0 0 1024 1024"/.test(master) || !glyph.includes('fill="#929BB0"') || !glyph.includes('fill="#F8FAFC"')) {
+if (!glyph || !/viewBox="0 0 1024 1024"/.test(master) || !glyph.includes('fill="#60F2D0"') || !glyph.includes('fill="#F8FAFC"')) {
   throw new Error("branding/logo.svg must retain the 1024-square canvas and the two-tone glyph group.");
 }
 const font = { loadSystemFonts: false, fontFiles: [join(root, "branding/fonts/MailXBrandText.ttf")] };
@@ -34,7 +34,7 @@ function scopeIds(fragment, prefix) {
 function recolorGlyph(primary, secondary = primary, secondaryOpacity = 1) {
   const opacityAttr = secondaryOpacity < 1 ? ` fill-opacity="${secondaryOpacity}"` : "";
   return glyph
-    .replace('fill="#929BB0"', `fill="${secondary}"${opacityAttr}`)
+    .replace('fill="#60F2D0"', `fill="${secondary}"${opacityAttr}`)
     .replace('fill="#F8FAFC"', `fill="${primary}"`);
 }
 const scaledGlyph = (scale = 1, primary = "#fff", secondary = primary, secondaryOpacity = 1) =>
@@ -101,7 +101,7 @@ function canonicalIcns(bytes) {
 
 // Outline the wordmark with the bundled font, so exported SVGs need no fonts.
 function wordmark(color, size = 208) {
-  const rendered = new Resvg(svg(1200, 360, text("MailX", 20, 280, size, color)), { font });
+  const rendered = new Resvg(svg(1200, 360, text("MailV", 20, 280, size, color)), { font });
   const bbox = rendered.innerBBox();
   if (!bbox || bbox.width < 100) throw new Error("The bundled branding font did not load.");
   const body = rendered.toString().replace(/^<svg\b[^>]*>/, "").replace(/<\/svg>\s*$/, "");
@@ -111,10 +111,10 @@ function wordmark(color, size = 208) {
   };
 }
 
-const darkGraphiteHex = "#17181c";
+const darkGraphiteHex = "#00648c";
 const fullBleedDarkDefs = (prefix) =>
   `<defs><linearGradient id="${prefix}-mailx-plate" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">` +
-  `<stop offset="0%" stop-color="#26282E"/><stop offset="45%" stop-color="#17181C"/><stop offset="100%" stop-color="#0E0F12"/>` +
+  `<stop offset="0%" stop-color="#009EAC"/><stop offset="45%" stop-color="#00648C"/><stop offset="100%" stop-color="#062F62"/>` +
   `</linearGradient></defs><rect width="1024" height="1024" fill="url(#${prefix}-mailx-plate)"/>`;
 
 const lightArtworkBase =
@@ -131,11 +131,11 @@ const lightArtworkBase =
   `  </defs>\n` +
   `  <rect x="65" y="65" width="894" height="894" rx="207" fill="url(#mailx-plate)"/>\n` +
   `  <rect x="69" y="69" width="886" height="886" rx="203" fill="none" stroke="url(#mailx-rim)" stroke-width="8"/>\n` +
-  `  ${recolorGlyph("#181A1F", "#7C8496")}`;
+  `  ${recolorGlyph("#062F62", "#009EAC")}`;
 const logoLight =
   `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="light-mailx-title light-mailx-description">\n` +
-  `  <title id="light-mailx-title">MailX</title>\n` +
-  `  <desc id="light-mailx-description">A folded origami M ribbon with crisp cutout gaps on a porcelain rounded square.</desc>\n` +
+  `  <title id="light-mailx-title">MailV</title>\n` +
+  `  <desc id="light-mailx-description">A swept V with a turquoise envelope flap on a porcelain rounded square.</desc>\n` +
   `  ${scopeIds(lightArtworkBase, "light")}\n` +
   `</svg>\n`;
 
@@ -160,9 +160,9 @@ const macosDarkSvg = macosDockSvg(artwork, "mac-dark");
 const macosLightSvg = macosDockSvg(lightArtworkBase, "mac-light");
 
 const square = svg(1024, 1024, `${fullBleedDarkDefs("sq")}${glyph}`);
-const maskable = svg(1024, 1024, `${fullBleedDarkDefs("msk")}${scaledGlyph(0.92, "#F8FAFC", "#929BB0")}`);
+const maskable = svg(1024, 1024, `${fullBleedDarkDefs("msk")}${scaledGlyph(0.92, "#F8FAFC", "#60F2D0")}`);
 const favicon = svg(64, 64, scopeIds(artwork, "fav"), "64 64 896 896");
-const safariMask = svg(1024, 1024, scaledGlyph(1.64, "#000", "#000", 1));
+const safariMask = svg(1024, 1024, scaledGlyph(1.5, "#000", "#000", 1));
 const marks = {};
 const lockups = {};
 put("branding/variants/logo-light.svg", logoLight);
@@ -170,7 +170,7 @@ put("branding/variants/app-square.svg", square);
 put("branding/variants/app-maskable.svg", maskable);
 for (const [name, color] of [["black", "#000"], ["white", "#fff"]]) {
   const short = name === "black" ? "b" : "w";
-  marks[name] = svg(1024, 1024, scaledGlyph(1.64, color, color, 0.58));
+  marks[name] = svg(1024, 1024, scaledGlyph(1.5, color, color, 0.58));
   put(`branding/variants/mark-${name}.svg`, marks[name]);
   const word = wordmark(color);
   const wordSvg = svg(word.width + 32, word.height + 32, `<g transform="translate(16 16)">${word.body}</g>`);
@@ -241,7 +241,7 @@ for (const size of [192, 512]) {
   put(`frontend/public/pwa/maskable-${size}.png`, png(maskable, size));
 }
 put("frontend/public/site.webmanifest", JSON.stringify({
-  name: "MailX", short_name: "MailX", id: "./", start_url: "./", scope: "./",
+  name: "MailV", short_name: "MailV", id: "./", start_url: "./", scope: "./",
   display: "standalone", background_color: "#ffffff", theme_color: darkGraphiteHex,
   icons: [192, 512].flatMap((size) => [
     { src: `pwa/icon-${size}.png`, sizes: `${size}x${size}`, type: "image/png", purpose: "any" },
@@ -274,7 +274,7 @@ function shareCard(width, height, light = false, scopePrefix = "og") {
     `<g transform="translate(424 ${center - 110})">${word.body}</g>` +
     text("Fast. Compatible. Local-first.", 426, center + 90, 30, light ? "#62676b" : "#b7bdc2") +
     text("Mail workspace", 72, height - 38, 20, foreground) +
-    text("MailX", width - 140, height - 38, 20, foreground)));
+    text("MailV", width - 140, height - 38, 20, foreground)));
 }
 for (const [name, width, height, prefix] of [["open-graph", 1200, 630, "og"], ["github-social", 1280, 640, "gh"]]) {
   for (const tone of ["dark", "light"]) {
@@ -342,7 +342,7 @@ try {
 
 // Standalone review sheet: the assets themselves stay transparent where appropriate.
 let preview = `<rect width="1200" height="1140" fill="#eff0f0"/>` +
-  text("MailX", 48, 67, 40) + text("Brand assets / 2026", 50, 100, 18, "#666c72");
+  text("MailV", 48, 67, 40) + text("Brand assets / 2026", 50, 100, 18, "#666c72");
 preview += `<rect x="32" y="130" width="552" height="364" rx="20" fill="#f6f7f9"/>` +
   `<rect x="616" y="130" width="552" height="364" rx="20" fill="#15181b"/>`;
 preview += text("App icons (Dark default &amp; Light)", 56, 169, 18) +
@@ -351,8 +351,8 @@ preview += text("App icons (Dark default &amp; Light)", 56, 169, 18) +
   nested(scopeIds(lightArtworkBase, "p-light"), 336, 206, 212) +
   text("Light Porcelain", 384, 456, 15, "#666c72");
 preview += text("Monochrome marks", 640, 169, 18, "#fff") +
-  nested(scaledGlyph(1.64, "#fff", "#fff", 0.58), 668, 226, 172) +
-  `<rect x="920" y="226" width="172" height="172" rx="12" fill="#fff"/>` + nested(scaledGlyph(1.64, "#000", "#000", 0.58), 920, 226, 172);
+  nested(scaledGlyph(1.5, "#fff", "#fff", 0.58), 668, 226, 172) +
+  `<rect x="920" y="226" width="172" height="172" rx="12" fill="#fff"/>` + nested(scaledGlyph(1.5, "#000", "#000", 0.58), 920, 226, 172);
 for (const [name, y, bg] of [["black", 518, "#fff"], ["white", 710, "#15181b"]]) {
   const content = lockups[name].replace(/^<svg\b[^>]*>/, "").replace(/<\/svg>\s*$/, "");
   const width = Number(lockups[name].match(/width="([\d.]+)"/)[1]);
